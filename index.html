@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order Dashboard — Starter</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <h1>Order Dashboard</h1>
+        <div class="actions">
+            <button id="exportCsvBtn" class="btn">Export CSV</button>
+            <button id="resetBtn" class="btn btn-secondary">Reset</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi">
+                <div class="kpi-label">Total Orders</div>
+                <div id="kpiTotal" class="kpi-value">0</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">Pending</div>
+                <div id="kpiPending" class="kpi-value">0</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">Shipped</div>
+                <div id="kpiShipped" class="kpi-value">0</div>
+            </div>
+            <div class="kpi">
+                <div class="kpi-label">Revenue</div>
+                <div id="kpiRevenue" class="kpi-value">$0.00</div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters card">
+            <div class="field">
+                <label for="searchInput">Search</label>
+                <input id="searchInput" type="text" placeholder="Order #, customer, email…" />
+            </div>
+            <div class="field">
+                <label for="statusSelect">Status</label>
+                <select id="statusSelect">
+                    <option value="">All</option>
+                    <option>Pending</option>
+                    <option>Processing</option>
+                    <option>Shipped</option>
+                    <option>Delivered</option>
+                    <option>Cancelled</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="fromDate">From</label>
+                <input id="fromDate" type="date" />
+            </div>
+            <div class="field">
+                <label for="toDate">To</label>
+                <input id="toDate" type="date" />
+            </div>
+            <div class="field">
+                <label for="sortSelect">Sort</label>
+                <select id="sortSelect">
+                    <option value="date_desc">Date ↓</option>
+                    <option value="date_asc">Date ↑</option>
+                    <option value="total_desc">Total ↓</option>
+                    <option value="total_asc">Total ↑</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Table -->
+        <section class="card">
+            <div class="table-wrap">
+                <table class="orders">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
+            <div class="table-footer">
+                <div id="resultsCount" class="muted">0 results</div>
+                <div class="pager">
+                    <button id="prevPage" class="btn btn-secondary" disabled>Prev</button>
+                    <span id="pageInfo" class="muted">Page 1 / 1</span>
+                    <button id="nextPage" class="btn btn-secondary" disabled>Next</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Details Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-dialog">
+            <header class="modal-header">
+                <h2 id="modalTitle">Order Details</h2>
+                <button class="icon-btn" data-close aria-label="Close">✕</button>
+            </header>
+            <div id="modalBody" class="modal-body"></div>
+            <footer class="modal-footer">
+                <button class="btn" data-close>Close</button>
+            </footer>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
